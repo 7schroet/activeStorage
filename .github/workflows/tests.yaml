@@ -60,7 +60,7 @@ jobs:
           cov=$(grep -o "lines.*:[^%]*" out | grep -o "[0-9]\+[^\.]")
           echo "cov=$cov" >> $GITHUB_ENV
       - name: Create coverage badge
-        uses: schneegans/dynamic-badges-action@v1.7.0
+        uses: schneegans/dynamic-badges-action@v1.9.0
         with:
           auth: ${{ secrets.GIST_SECRET }}
           gistID: 8e4e4da82638ecfb5c987b161dc405da
