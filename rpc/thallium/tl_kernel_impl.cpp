@@ -193,6 +193,9 @@ void min([[maybe_unused]] const thallium::request& req,
   file.close();
 }
 
+// TODO isocontouring
+void isocontouring([[maybe_unused]] const thallium::request& req) {}
+
 void analyse_doubles([[maybe_unused]] const thallium::request& req,
                      const std::vector<double>& data,
                      const std::vector<hsize_t>& dims,

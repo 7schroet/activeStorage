@@ -43,6 +43,8 @@ void min(const thallium::request& req, const std::string& infile,
          const std::string& outfile, const std::string& dataset,
          unsigned timestep, const std::vector<char>& reduce_along_dim);
 
+void isocontouring(const thallium::request& req);
+
 void analyse_doubles(const thallium::request& req,
                      const std::vector<double>& data,
                      const std::vector<hsize_t>& dims,

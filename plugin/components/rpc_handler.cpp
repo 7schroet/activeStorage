@@ -59,6 +59,7 @@ public:
     std::println(stderr);
     std::println(stderr, "---------------------");
 #endif
+    // TODO isocontouring
     const auto search = kernels.find(op_);
     if (search == kernels.end())
       return;
@@ -184,6 +185,7 @@ void dispatch_without_staging(std::string_view filename,
     {
       as_rpc::Kernel bulk_kernel{};
 
+      // TODO isocontouring
       if constexpr (std::is_same_v<T, double>)
         bulk_kernel = as_rpc::Kernel::analyse_doubles;
       else if constexpr (std::is_same_v<T, float>)

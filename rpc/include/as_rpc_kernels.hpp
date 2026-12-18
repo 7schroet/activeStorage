@@ -39,6 +39,7 @@
   KERNEL(mean)                                                                 \
   KERNEL(max)                                                                  \
   KERNEL(min)                                                                  \
+  KERNEL(isocontouring)                                                        \
   KERNEL(analyse_doubles)                                                      \
   KERNEL(analyse_floats)                                                       \
   KERNEL(analyse_ints)
@@ -75,6 +76,10 @@ inline constexpr Kernel string_to_kernel(std::string_view kernel_string)
   else if (kernel_string == "min")
   {
     return Kernel::min;
+  }
+  else if (kernel_string == "isocontouring")
+  {
+    return Kernel::isocontouring;
   }
   else if (kernel_string == "analyse_doubles")
   {
