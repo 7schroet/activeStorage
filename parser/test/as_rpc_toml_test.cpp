@@ -32,6 +32,7 @@ void assert_operation_eq(const as_rpc_config::Operation& expected,
   EXPECT_EQ(expected.infile, actual.infile);
   EXPECT_EQ(expected.outfile, actual.outfile);
   EXPECT_EQ(expected.kernel, actual.kernel);
+  EXPECT_EQ(expected.isovalue, actual.isovalue);
 }
 
 TEST(TOML, EmptyDeath)
@@ -162,6 +163,29 @@ outfile = "../outmean.h5"
                                     as_rpc::Kernel::mean};
 
   std::stringstream input{extra_key_outside_table};
+  auto actual = as_rpc_config::parse_toml(input);
+  ASSERT_EQ(1, actual.size());
+  assert_operation_eq(expected, actual[0]);
+}
+
+TEST(TOML, Isocontouring)
+{
+  std::string isocontouring_table = R"(
+[[operations]]
+type = "isocontouring"
+infile = "a.h5"
+dset = "dataset"
+outfile = "../outmean.h5"
+isovalue = 3.0
+      )";
+
+  as_rpc_config::Operation expected{.infile = "a.h5",
+                                    .outfile = "../outmean.h5",
+                                    .dset = "dataset",
+                                    .kernel = as_rpc::Kernel::isocontouring,
+                                    .isovalue = 3.0};
+
+  std::stringstream input{isocontouring_table};
   auto actual = as_rpc_config::parse_toml(input);
   ASSERT_EQ(1, actual.size());
   assert_operation_eq(expected, actual[0]);

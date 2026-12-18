@@ -40,12 +40,24 @@ Operations parse_toml(std::istream& input)
 
   for (const auto& table : toml_operations.as_array())
   {
-    operations.emplace_back(
-        toml::find<std::string>(table, "infile"),
-        toml::find<std::string>(table, "outfile"),
-        toml::find<std::string>(table, "dset"),
-        toml::find<std::vector<char>>(table, "dims"),
-        as_rpc::string_to_kernel(toml::find<std::string>(table, "type")));
+    const auto kernel =
+        as_rpc::string_to_kernel(toml::find<std::string>(table, "type"));
+    if (kernel == as_rpc::Kernel::isocontouring)
+    {
+      operations.emplace_back(toml::find<std::string>(table, "infile"),
+                              toml::find<std::string>(table, "outfile"),
+                              toml::find<std::string>(table, "dset"),
+                              std::vector<char>{}, kernel,
+                              toml::find<double>(table, "isovalue"));
+    }
+    else
+    {
+      operations.emplace_back(toml::find<std::string>(table, "infile"),
+                              toml::find<std::string>(table, "outfile"),
+                              toml::find<std::string>(table, "dset"),
+                              toml::find<std::vector<char>>(table, "dims"),
+                              kernel, 0.0);
+    }
   }
 
   return operations;

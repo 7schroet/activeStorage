@@ -29,11 +29,12 @@ namespace as_rpc_config
 {
 struct Operation
 {
-  std::string infile;
-  std::string outfile;
-  std::string dset;
-  std::vector<char> dims;
+  std::string infile{};
+  std::string outfile{};
+  std::string dset{};
+  std::vector<char> dims{};
   as_rpc::Kernel kernel{};
+  double isovalue{};
 };
 
 using Operations = std::vector<Operation>;
